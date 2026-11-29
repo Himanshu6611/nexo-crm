@@ -1,8 +1,5 @@
 # Nexo CRM — Kooblr
 
-> **Dedicated Footwear Care, Cobbler, Sneaker Laundry & Leather Restoration Business Platform**  
-> Custom-built for **Kooblr** operations, service tracking, billing in INR (₹), and customer management.
-
 [![Repository](https://img.shields.io/badge/GitHub-Himanshu6611%2Fnexo--crm-blue?logo=github)](https://github.com/Himanshu6611/nexo-crm)
 [![License](https://img.shields.io/badge/License-Proprietary%20%2F%20Kooblr-green)]()
 [![Currency](https://img.shields.io/badge/Default%20Currency-INR%20(%E2%82%B9)-orange)]()
@@ -14,17 +11,6 @@
 
 **Nexo CRM** is the central operating platform tailored exclusively for **Kooblr**. It streamlines every step of the footwear and leather care lifecycle — from customer walk-in, shoe inspection, repair job ticketing, to sneaker laundry, leather restoration, and instant GST/non-GST billing in Indian Rupees (**INR ₹**).
 
-### ✨ Built Specifically for:
-1. **Cobbler & Footwear Repair Services**:
-   - Vibram resoling, Goodyear welt re-crafting, heel tips, sole protection, stitch repair & patch work.
-2. **Sneaker Laundry & Premium Shoe Spa**:
-   - Deep cleaning, suede & nubuck revival, midsole oxidation un-yellowing, crease removal, deodorant treatment.
-3. **Leather Care & Luxury Bag Restoration**:
-   - Handbag, boot, and leather jacket color restoration, stain removal, hardware polishing, leather conditioning.
-4. **B2B Footwear Repair Contracts**:
-   - Bulk repair contracts for retail footwear stores (e.g., Bata, Metro Brands, Woodland) and sneaker communities.
-
----
 
 ## 🚀 Key Modules & Capabilities
 
@@ -148,6 +134,6 @@ nexo-crm/
 ## 📞 Support & Ownership
 
 - **Platform**: Nexo CRM
-- **Business**: Kooblr (Footwear Care & Leather Restoration)
+- **Business**: Kooblr 
 - **Repository**: [https://github.com/Himanshu6611/nexo-crm](https://github.com/Himanshu6611/nexo-crm)
 - **Maintainer**: Himanshu ([@Himanshu6611](https://github.com/Himanshu6611))
