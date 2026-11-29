@@ -186,66 +186,75 @@ export async function seedSampleData(userId: string, tenantId: string) {
   const inThreeWeeks = d(21);
   const inFourWeeks = d(28);
 
-  // ── Departments (3) ──────────────────────────────────────────────
-  const engineering = await createDepartment(userId, tenantId, { name: 'Engineering', color: '#3b82f6', description: 'Product development and technical operations' });
-  const marketing = await createDepartment(userId, tenantId, { name: 'Marketing', color: '#f59e0b', description: 'Brand, growth, and demand generation' });
-  const operations = await createDepartment(userId, tenantId, { name: 'Operations', color: '#10b981', description: 'HR, finance, and office management' });
+  // ── Departments (4 for Kooblr) ──────────────────────────────────
+  const cobblersDept = await createDepartment(userId, tenantId, {
+    name: 'Master Cobblers & Resoling', color: '#8b5cf6', description: 'Vibram resoling, welt stitching, and heel reconstruction',
+  });
+  const sneakerDept = await createDepartment(userId, tenantId, {
+    name: 'Sneaker Spa & Laundry', color: '#3b82f6', description: 'Deep shoe cleaning, suede revival, and midsole un-yellowing',
+  });
+  const leatherDept = await createDepartment(userId, tenantId, {
+    name: 'Leather Care & Restoration', color: '#f59e0b', description: 'Bag, jacket & boot leather conditioning, coloring, and patina repair',
+  });
+  const opsDept = await createDepartment(userId, tenantId, {
+    name: 'Store Operations & Billing', color: '#10b981', description: 'Front-desk order booking, billing, customer delivery, and dispatch',
+  });
 
   // ── Employees (6) ────────────────────────────────────────────────
-  // Engineering (2)
-  const alice = await createEmployee(userId, tenantId, {
-    name: 'Alice Johnson', email: 'alice@company.com', role: 'Engineering Lead',
-    departmentId: engineering.id, startDate: twoYearsAgo,
-    jobTitle: 'Engineering Lead', employmentType: 'full-time',
-    tags: ['leadership', 'backend'],
+  // Cobblers (2)
+  const vikram = await createEmployee(userId, tenantId, {
+    name: 'Vikram Singh', email: 'vikram@kooblr.com', role: 'Head Master Cobbler',
+    departmentId: cobblersDept.id, startDate: twoYearsAgo,
+    jobTitle: 'Head Master Cobbler', employmentType: 'full-time',
+    tags: ['master-cobbler', 'resoling', 'leather'],
   });
-  const carol = await createEmployee(userId, tenantId, {
-    name: 'Carol Davis', email: 'carol@company.com', role: 'Frontend Developer',
-    departmentId: engineering.id, startDate: oneYearAgo,
-    jobTitle: 'Frontend Developer', employmentType: 'full-time', managerId: alice.id,
-    tags: ['frontend', 'react'],
+  const arjun = await createEmployee(userId, tenantId, {
+    name: 'Arjun Sharma', email: 'arjun@kooblr.com', role: 'Sole & Welt Specialist',
+    departmentId: cobblersDept.id, startDate: oneYearAgo,
+    jobTitle: 'Sole & Welt Specialist', employmentType: 'full-time', managerId: vikram.id,
+    tags: ['goodyear-welt', 'stitching'],
   });
-  // Marketing (2)
-  const bob = await createEmployee(userId, tenantId, {
-    name: 'Bob Williams', email: 'bob@company.com', role: 'Marketing Director',
-    departmentId: marketing.id, startDate: eighteenMonthsAgo,
-    jobTitle: 'Marketing Director', employmentType: 'full-time',
-    tags: ['marketing', 'leadership'],
+  // Sneaker Laundry (2)
+  const pooja = await createEmployee(userId, tenantId, {
+    name: 'Pooja Verma', email: 'pooja@kooblr.com', role: 'Sneaker Spa Lead',
+    departmentId: sneakerDept.id, startDate: eighteenMonthsAgo,
+    jobTitle: 'Sneaker Spa Lead', employmentType: 'full-time',
+    tags: ['sneakers', 'suede-care'],
   });
-  const eva = await createEmployee(userId, tenantId, {
-    name: 'Eva Martinez', email: 'eva@company.com', role: 'Content Strategist',
-    departmentId: marketing.id, startDate: sixMonthsAgo,
-    jobTitle: 'Content Strategist', employmentType: 'full-time', managerId: bob.id,
-    tags: ['content', 'seo'],
+  const sameer = await createEmployee(userId, tenantId, {
+    name: 'Sameer Khan', email: 'sameer@kooblr.com', role: 'Laundry & Un-yellowing Tech',
+    departmentId: sneakerDept.id, startDate: sixMonthsAgo,
+    jobTitle: 'Laundry & Un-yellowing Tech', employmentType: 'full-time', managerId: pooja.id,
+    tags: ['deep-cleaning', 'oxidation'],
   });
 
-  // Operations (2)
-  const david = await createEmployee(userId, tenantId, {
-    name: 'David Brown', email: 'david@company.com', role: 'Operations Manager',
-    departmentId: operations.id, startDate: threeYearsAgo,
-    jobTitle: 'Operations Manager', employmentType: 'full-time',
-    tags: ['operations', 'finance'],
+  // Store Operations (2)
+  const anita = await createEmployee(userId, tenantId, {
+    name: 'Anita Roy', email: 'anita@kooblr.com', role: 'Store & Customer Ops Head',
+    departmentId: opsDept.id, startDate: threeYearsAgo,
+    jobTitle: 'Store & Customer Ops Head', employmentType: 'full-time',
+    tags: ['store-manager', 'billing'],
   });
-  const grace = await createEmployee(userId, tenantId, {
-    name: 'Grace Kim', email: 'grace@company.com', role: 'HR Coordinator',
-    departmentId: operations.id, startDate: nineMonthsAgo,
-    jobTitle: 'HR Coordinator', employmentType: 'full-time', managerId: david.id,
-    tags: ['hr', 'recruiting'],
+  const rohit = await createEmployee(userId, tenantId, {
+    name: 'Rohit Joshi', email: 'rohit@kooblr.com', role: 'Front Desk & Dispatch Executive',
+    departmentId: opsDept.id, startDate: nineMonthsAgo,
+    jobTitle: 'Front Desk & Dispatch Executive', employmentType: 'full-time', managerId: anita.id,
+    tags: ['customer-service', 'delivery'],
   });
 
   // ── Department heads ─────────────────────────────────────────────
-  await updateDepartment(userId, tenantId, engineering.id, { headEmployeeId: alice.id });
-  await updateDepartment(userId, tenantId, marketing.id, { headEmployeeId: bob.id });
-  await updateDepartment(userId, tenantId, operations.id, { headEmployeeId: david.id });
+  await updateDepartment(userId, tenantId, cobblersDept.id, { headEmployeeId: vikram.id });
+  await updateDepartment(userId, tenantId, sneakerDept.id, { headEmployeeId: pooja.id });
+  await updateDepartment(userId, tenantId, opsDept.id, { headEmployeeId: anita.id });
 
   // ── Time-off requests (2) ──────────────────────────────────────
-  const t1 = await createTimeOffRequest(userId, tenantId, { employeeId: alice.id, type: 'vacation', startDate: nextWeek, endDate: inTwoWeeks, notes: 'Family vacation' });
-  await createTimeOffRequest(userId, tenantId, { employeeId: carol.id, type: 'sick', startDate: today, endDate: today });
-  await updateTimeOffRequest(userId, tenantId, t1.id, { status: 'approved', approverId: david.id });
+  const t1 = await createTimeOffRequest(userId, tenantId, { employeeId: vikram.id, type: 'vacation', startDate: nextWeek, endDate: inTwoWeeks, notes: 'Family vacation' });
+  await createTimeOffRequest(userId, tenantId, { employeeId: arjun.id, type: 'sick', startDate: today, endDate: today });
+  await updateTimeOffRequest(userId, tenantId, t1.id, { status: 'approved', approverId: anita.id });
 
   // ── Leave balances ─────────────────────────────────────────────
   const currentYear = new Date().getFullYear();
-  const allEmps = [alice, carol, bob, eva, david, grace];
+  const allEmps = [vikram, arjun, pooja, sameer, anita, rohit];
   for (const emp of allEmps) {
     await allocateLeave(tenantId, emp.id, 'vacation', currentYear, 20);
     await allocateLeave(tenantId, emp.id, 'sick', currentYear, 10);
@@ -255,9 +264,9 @@ export async function seedSampleData(userId: string, tenantId: string) {
   await seedDefaultLeaveTypes(tenantId);
   await seedDefaultTemplate(tenantId);
 
-  logger.info({ userId, tenantId }, 'Seeded HR sample data');
+  logger.info({ userId, tenantId }, 'Seeded HR sample data for Kooblr');
   return {
-    departments: 3,
+    departments: 4,
     employees: 6,
     timeOffRequests: 2,
     leaveBalances: 12,
