@@ -119,6 +119,71 @@ async function migrateLegacyData() {
     if (res.rowCount && res.rowCount > 0) {
       logger.info({ rowsUpdated: res.rowCount }, 'Migrated legacy recordAccess=team to all');
     }
+
+    // Migrate demo companies and contacts to Kooblr shoe care ecosystem
+    await client.query(`
+      UPDATE crm_companies
+      SET name = 'Kooblr Studio & Flagship', domain = 'kooblr.com', industry = 'Footwear & Leather Care'
+      WHERE name = 'Acme Corp';
+
+      UPDATE crm_companies
+      SET name = 'Bata India Retails', domain = 'bata.in', industry = 'Footwear Retail'
+      WHERE name = 'GlobalTech Solutions';
+
+      UPDATE crm_companies
+      SET name = 'Metro Brands Partner', domain = 'metroshoes.com', industry = 'Footwear & Accessories'
+      WHERE name = 'BrightStar Media';
+
+      UPDATE crm_contacts
+      SET name = 'Rahul Sharma', email = 'rahul@kooblr.com'
+      WHERE email = 'jane@acme.com' OR name = 'Jane Smith';
+
+      UPDATE crm_contacts
+      SET name = 'Neha Kapoor', email = 'neha@kooblr.com'
+      WHERE email = 'john@globaltech.com' OR name = 'John Doe';
+
+      UPDATE crm_contacts
+      SET name = 'Vikram Malhotra', email = 'vikram.m@bata.in'
+      WHERE email = 'sarah@brightstar.com' OR name = 'Sarah Connor';
+
+      UPDATE crm_deals
+      SET title = 'Bata Premium Resoling & Repair Contract'
+      WHERE title LIKE '%GlobalTech%' OR title LIKE '%Enterprise License%';
+
+      UPDATE crm_deals
+      SET title = 'Metro Brands Annual Shoe Restoration Package'
+      WHERE title LIKE '%BrightStar%' OR title LIKE '%Media Campaign%';
+
+      UPDATE crm_deals
+      SET title = 'VIP Leather Boot & Bag Care Package'
+      WHERE title LIKE '%Acme%' OR title LIKE '%Pilot%';
+
+      UPDATE invoices
+      SET currency = 'INR'
+      WHERE currency = 'USD' OR currency = 'TRY';
+
+      UPDATE invoice_settings
+      SET default_currency = 'INR',
+          company_name = COALESCE(company_name, 'Kooblr Footwear Care & Restoration'),
+          e_fatura_company_name = COALESCE(e_fatura_company_name, 'Kooblr Footwear Care & Restoration')
+      WHERE default_currency = 'USD' OR default_currency = 'TRY' OR default_currency IS NULL;
+    `);
+
+    // Ensure each tenant has at least Kooblr Studio & Flagship in crm_companies
+    const allTenantsResult = await client.query(`SELECT id FROM tenants`);
+    for (const t of allTenantsResult.rows) {
+      const existingKooblr = await client.query(
+        `SELECT id FROM crm_companies WHERE tenant_id = $1 AND (name ILIKE '%kooblr%' OR is_archived = false) LIMIT 1`,
+        [t.id],
+      );
+      if (existingKooblr.rows.length === 0) {
+        await client.query(
+          `INSERT INTO crm_companies (id, tenant_id, name, industry, size, domain, currency, created_at, updated_at)
+           VALUES (gen_random_uuid(), $1, 'Kooblr Studio & Flagship', 'Footwear & Leather Care', '25', 'kooblr.com', 'INR', NOW(), NOW())`,
+          [t.id],
+        );
+      }
+    }
   } catch (err) {
     // Table might not exist on a brand-new install before bootstrap ran —
     // that's fine, nothing to migrate.
