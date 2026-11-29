@@ -1,0 +1,93 @@
+# Nexo — Production (pre-built image from GitHub Container Registry)
+# Usage:
+#   docker compose -f docker-compose.production.yml up -d
+#   Open http://localhost:3001 and create your admin account.
+#
+# Pin a version: IMAGE_TAG=1.5.0 docker compose -f docker-compose.production.yml up -d
+# Custom .env:   Create a .env file to override any variable below.
+
+name: nexo
+
+services:
+  nexo:
+    image: ghcr.io/gorkem-bwl/atlas:${IMAGE_TAG:-latest}
+    pull_policy: always
+    container_name: nexo
+    restart: unless-stopped
+    user: root
+    ports:
+      - "${PORT:-3001}:3001"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://nexo:${POSTGRES_PASSWORD:-nexo}@postgres:5432/nexo
+      REDIS_URL: redis://redis:6379
+      CLIENT_PUBLIC_URL: ${CLIENT_PUBLIC_URL:-http://localhost:3001}
+      SERVER_PUBLIC_URL: ${SERVER_PUBLIC_URL:-http://localhost:3001}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3001}
+    volumes:
+      - nexo-uploads:/app/packages/server/uploads
+      - /var/run/docker.sock:/var/run/docker.sock
+      - nexo-marketplace:/app/data/marketplace
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: nexo-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: nexo
+      POSTGRES_USER: nexo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nexo}
+    volumes:
+      - nexo-pg-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nexo -d nexo"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: nexo-redis
+    restart: unless-stopped
+    volumes:
+      - nexo-redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Auto-updater — checks for new Nexo images and updates automatically
+  # Starts stopped. Enable via Settings > Updates or manually with: docker start nexo-watchtower
+  # WATCHTOWER_SCHEDULE uses cron syntax (default: 3 AM daily)
+  watchtower:
+    image: containrrr/watchtower
+    container_name: nexo-watchtower
+    restart: unless-stopped
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      WATCHTOWER_CLEANUP: "true"
+      WATCHTOWER_INCLUDE_STOPPED: "false"
+      WATCHTOWER_SCHEDULE: "${WATCHTOWER_SCHEDULE:-0 0 3 * * *}"
+      WATCHTOWER_ROLLING_RESTART: "true"
+      WATCHTOWER_HTTP_API_TOKEN: "${WATCHTOWER_API_TOKEN:-nexo-watchtower-token}"
+      WATCHTOWER_HTTP_API_METRICS: "true"
+      WATCHTOWER_HTTP_API_UPDATE: "true"
+    ports:
+      - "127.0.0.1:8070:8080"
+    command: nexo
+
+volumes:
+  nexo-uploads:
+  nexo-pg-data:
+  nexo-redis-data:
+  nexo-marketplace:

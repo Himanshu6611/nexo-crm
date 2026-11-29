@@ -1,0 +1,28 @@
+# Nexo — HTTPS with Caddy (automatic Let's Encrypt)
+#
+# Usage:
+#   1. Set NEXO_DOMAIN in .env (e.g., nexo.yourdomain.com)
+#   2. Point your domain's DNS A record to this server's IP
+#   3. Run: docker compose -f docker-compose.production.yml -f docker-compose.https.yml up -d
+#
+# Caddy automatically obtains and renews SSL certificates from Let's Encrypt.
+# Port 80 and 443 must be open on your server.
+
+services:
+  caddy:
+    image: caddy:2-alpine
+    container_name: nexo-caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - nexo-caddy-data:/data
+      - nexo-caddy-config:/config
+    command: caddy reverse-proxy --from ${NEXO_DOMAIN:-localhost} --to nexo:3001
+    depends_on:
+      - nexo
+
+volumes:
+  nexo-caddy-data:
+  nexo-caddy-config:
