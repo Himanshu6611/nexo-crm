@@ -15,7 +15,7 @@
 set -u
 
 TOKEN="${1:-}"
-API="${ATLAS_API:-http://localhost:3001/api/v1}"
+API="${NEXO_API:-http://localhost:3001/api/v1}"
 
 if [ -z "$TOKEN" ]; then
   echo "Usage: $0 <jwt>"

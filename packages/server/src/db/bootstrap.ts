@@ -228,7 +228,7 @@ async function migrateLegacyData() {
   // only, so every existing deployment is missing this column and the HR
   // employee form blows up on insert with 42703 (undefined column).
   // Idempotent backfill — safe to re-run.
-  // (See https://github.com/gorkem-bwl/atlas/issues/6)
+  // Backfill holiday_calendar_id column if not present
   try {
     const c = await pool.connect();
     try {

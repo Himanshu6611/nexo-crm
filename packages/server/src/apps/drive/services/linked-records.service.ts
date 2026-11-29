@@ -11,7 +11,7 @@ export interface LinkedRecord {
 }
 
 /**
- * Return every record in another Atlas app that links to this Drive item,
+ * Return every record in another Nexo app that links to this Drive item,
  * via either direction of the record_links table.
  */
 export async function getLinkedRecordsForDriveItem(

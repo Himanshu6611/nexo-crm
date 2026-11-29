@@ -117,7 +117,7 @@ export async function deleteParasut(req: Request, res: Response) {
 
 // ─── Per-invoice push / payment refresh ─────────────────────────────
 
-// Push an Atlas invoice to Paraşüt as a sales_invoice. Requires the
+// Push a Nexo invoice to Paraşüt as a sales_invoice. Requires the
 // connection to be 'connected' and the invoices "update" permission.
 export async function pushInvoiceToParasut(req: Request, res: Response) {
   try {
@@ -190,7 +190,7 @@ export async function pushInvoiceToParasut(req: Request, res: Response) {
 }
 
 // Pull Paraşüt payment status for a synced invoice; optionally mark the
-// Atlas invoice paid when Paraşüt reports it fully paid.
+// Nexo invoice paid when Paraşüt reports it fully paid.
 export async function refreshParasutPayment(req: Request, res: Response) {
   try {
     const perm = req.invoicesPerm!;
@@ -317,7 +317,7 @@ export async function getParasutDashboard(req: Request, res: Response) {
   }
 }
 
-// Manually trigger a Paraşüt → Atlas sync (admin only). Ensures the
+// Manually trigger a Paraşüt → Nexo sync (admin only). Ensures the
 // recurring scheduler exists and runs an immediate sync, returning stats.
 export async function syncParasut(req: Request, res: Response) {
   try {

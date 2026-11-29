@@ -242,9 +242,9 @@ export function getFileTypeIcon(
   linkedResourceType?: 'document' | 'drawing' | 'spreadsheet' | null,
 ): React.FC<IconProps> {
   // Linked Nexo resources
-  if (linkedResourceType === 'document') return AtlasDocIcon;
-  if (linkedResourceType === 'drawing') return AtlasDrawIcon;
-  if (linkedResourceType === 'spreadsheet') return AtlasTableIcon;
+  if (linkedResourceType === 'document') return NexoDocIcon;
+  if (linkedResourceType === 'drawing') return NexoDrawIcon;
+  if (linkedResourceType === 'spreadsheet') return NexoTableIcon;
 
   if (type === 'folder') return FolderIcon;
   if (!mimeType) return GenericFileIcon;

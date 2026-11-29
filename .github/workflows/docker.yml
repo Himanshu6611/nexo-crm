@@ -1,4 +1,4 @@
-# Atlas — Build & Publish Docker Image to GitHub Container Registry
+# Nexo CRM — Build & Publish Docker Image to GitHub Container Registry
 # Triggers:
 #   - Git tag v*: builds and pushes with semver + `latest` tags
 #   - Manual dispatch: builds and pushes with `latest` + SHA tags
@@ -14,7 +14,7 @@ on:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_NAME: gorkem-bwl/atlas
+  IMAGE_NAME: himanshu6611/nexo-crm
 
 permissions:
   contents: read
@@ -114,10 +114,10 @@ jobs:
             type=semver,pattern={{major}}.{{minor}}
             type=semver,pattern={{major}},enable=${{ !startsWith(github.ref, 'refs/tags/v0.') }}
           labels: |
-            org.opencontainers.image.title=Atlas
-            org.opencontainers.image.description=All-in-one business platform with modular app architecture
-            org.opencontainers.image.source=https://github.com/gorkem-bwl/atlas
-            org.opencontainers.image.vendor=gorkem-bwl
+            org.opencontainers.image.title=Nexo CRM
+            org.opencontainers.image.description=Nexo CRM - Footwear Care & Leather Restoration Platform for Kooblr
+            org.opencontainers.image.source=https://github.com/Himanshu6611/nexo-crm
+            org.opencontainers.image.vendor=Himanshu6611
             org.opencontainers.image.licenses=AGPL-3.0
 
       - name: Create manifest list and push

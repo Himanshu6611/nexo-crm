@@ -73,7 +73,7 @@ export async function listGoogleDriveFiles(
   }));
 }
 
-// ─── Import a file from Google Drive into Atlas Drive ───────────────
+// ─── Import a file from Google Drive into Nexo Drive ───────────────
 
 export async function importFileFromGoogleDrive(
   tenantId: string,
@@ -163,7 +163,7 @@ export async function importFileFromGoogleDrive(
   }
 }
 
-// ─── Export an Atlas Drive file to Google Drive ─────────────────────
+// ─── Export a Nexo Drive file to Google Drive ─────────────────────
 
 export async function exportToGoogleDrive(
   tenantId: string,
@@ -174,7 +174,7 @@ export async function exportToGoogleDrive(
   const auth = await getAuthenticatedClient(tenantId);
   const drive = google.drive({ version: 'v3', auth });
 
-  // 1. Get Atlas file record
+  // 1. Get Nexo file record
   const item = await itemsService.getItem(userId, driveItemId);
   if (!item) {
     throw new Error('Drive item not found');

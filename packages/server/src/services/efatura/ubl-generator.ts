@@ -68,7 +68,7 @@ function escapeXml(str: string | null | undefined): string {
  * requires for a natural person. Both elements are mandatory and must appear
  * exactly once, so neither may be emitted empty.
  *
- * Atlas stores one `name` field, so this splits on the last space: everything
+ * Nexo stores one `name` field, so this splits on the last space: everything
  * before it is given names, the final token is the family name. That matches
  * Turkish convention, where the surname comes last.
  *
@@ -94,13 +94,13 @@ function splitPersonName(name: string): { firstName: string; familyName: string 
  * <ext:UBLExtensions> — mandatory in GİB's InvoiceType, and the slot a
  * XAdES-BES signature occupies on a submitted invoice.
  *
- * Atlas does not sign. It generates this XML for download
+ * Nexo does not sign. It generates this XML for download
  * (GET /invoices/:id/efatura/xml) and never transmits it: eFaturaStatus only
  * ever reaches 'generated', and the Paraşüt integration pushes structured
  * JSON over its own API rather than this document. Signing belongs to
  * whoever files the invoice — the tenant's özel entegratör or their own
  * portal upload — and requires a qualified certificate (mali mühür / e-imza)
- * that Atlas does not hold.
+ * that Nexo does not hold.
  *
  * The element cannot simply be dropped. ExtensionContent requires exactly one
  * child from another namespace, and GİB's package raises UBLExtensions to

@@ -280,7 +280,7 @@ export async function completeAuthorization(
       })
       .where(eq(parasutConnections.tenantId, tenantId))
       .returning();
-    // Connection is now live — start the continuous Paraşüt → Atlas sync.
+    // Connection is now live — start the continuous Paraşüt → Nexo sync.
     await registerParasutScheduler(tenantId);
     return toStatus(updated);
   } catch (error) {
@@ -390,7 +390,7 @@ export async function testConnection(tenantId: string): Promise<ParasutStatus> {
 
 // ─── Paraşüt v4 API (JSON:API) ──────────────────────────────────────
 //
-// Push an Atlas invoice to Paraşüt as a sales_invoice, ensuring the
+// Push a Nexo invoice to Paraşüt as a sales_invoice, ensuring the
 // customer contact and line-item products exist first, and pull payment
 // status back. Paraşüt v4 is JSON:API; the base is /v4/{companyId}.
 
@@ -575,7 +575,7 @@ export interface PushCustomer {
   taxNumber?: string | null;
 }
 
-// Create a Paraşüt sales_invoice from an Atlas invoice. Ensures the
+// Create a Paraşüt sales_invoice from a Nexo invoice. Ensures the
 // customer contact and each line-item product exist first. Returns the new
 // Paraşüt invoice id + invoice_no.
 export async function pushInvoice(
@@ -891,13 +891,13 @@ export async function getParasutDashboardStats(
   }
 }
 
-// ─── Continuous Paraşüt → Atlas sync (read-only mirror) ─────────────
+// ─── Continuous Paraşüt → Nexo sync (read-only mirror) ─────────────
 //
 // Policy (decided by the product): mirror read-only and "Paraşüt wins" on
-// conflicts. We never auto-create Atlas invoices from Paraşüt-only
+// conflicts. We never auto-create Nexo invoices from Paraşüt-only
 // invoices. The continuous sync only keeps payment/status fresh on LINKED
-// Atlas invoices (those with `parasut_invoice_id`): if Paraşüt reports an
-// invoice as paid and the Atlas copy isn't, we flip it to paid.
+// Nexo invoices (those with `parasut_invoice_id`): if Paraşüt reports an
+// invoice as paid and the Nexo copy isn't, we flip it to paid.
 
 export interface ParasutSyncStats {
   updated: number;
@@ -905,7 +905,7 @@ export interface ParasutSyncStats {
   skipped?: boolean;
 }
 
-// Refresh payment status on all linked, unpaid Atlas invoices for a tenant.
+// Refresh payment status on all linked, unpaid Nexo invoices for a tenant.
 // Resilient: each invoice is wrapped in its own try/catch so one Paraşüt
 // failure (e.g. a deleted invoice → 404) doesn't abort the whole batch.
 export async function syncTenant(tenantId: string): Promise<ParasutSyncStats> {

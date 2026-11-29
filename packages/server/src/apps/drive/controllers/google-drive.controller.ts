@@ -100,7 +100,7 @@ export async function importFiles(req: Request, res: Response) {
   }
 }
 
-// ─── Export an Atlas Drive file to Google Drive ─────────────────────
+// ─── Export a Nexo Drive file to Google Drive ─────────────────────
 
 export async function exportFile(req: Request, res: Response) {
   try {

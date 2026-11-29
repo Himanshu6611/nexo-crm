@@ -3,11 +3,11 @@
 # Nexo — One-line installer
 #
 # Interactive usage (recommended):
-#   bash <(curl -fsSL https://raw.githubusercontent.com/gorkem-bwl/nexo/main/install.sh)
+#   bash <(curl -fsSL https://raw.githubusercontent.com/Himanshu6611/nexo-crm/main/install.sh)
 #
 # Unattended usage (set env vars):
 #   NEXO_DOMAIN=nexo.example.com NEXO_EMAIL=admin@example.com \
-#     bash <(curl -fsSL https://raw.githubusercontent.com/gorkem-bwl/nexo/main/install.sh)
+#     bash <(curl -fsSL https://raw.githubusercontent.com/Himanshu6611/nexo-crm/main/install.sh)
 #
 # Supports: Ubuntu 20.04+, Debian 11+, CentOS 8+, Amazon Linux 2
 # ──────────────────────────────────────────────────────────────────────────────
@@ -369,7 +369,7 @@ success "Configuration written to .env"
 
 header "Downloading Nexo"
 
-REPO_BASE="https://raw.githubusercontent.com/gorkem-bwl/nexo/main"
+REPO_BASE="https://raw.githubusercontent.com/Himanshu6611/nexo-crm/main"
 
 download_file() {
   local url="$1"
@@ -393,11 +393,11 @@ for FILE in docker-compose.production.yml docker-compose.https.yml; do
   fi
 done
 
-# Download atlas CLI tool
-if [[ ! -f "atlas" ]]; then
+# Download nexo CLI tool
+if [[ ! -f "nexo" ]]; then
   info "Downloading Nexo CLI..."
-  download_file "${REPO_BASE}/nexo" "atlas" || warn "Could not download atlas CLI"
-  chmod +x atlas 2>/dev/null
+  download_file "${REPO_BASE}/nexo" "nexo" || warn "Could not download nexo CLI"
+  chmod +x nexo 2>/dev/null
   success "Nexo CLI downloaded"
 fi
 
@@ -416,7 +416,7 @@ if [[ ${PIPESTATUS[0]} -ne 0 ]]; then
   fail "Failed to pull Docker images. Check your network connection."
 fi
 
-success "Nexo image pulled (ghcr.io/gorkem-bwl/nexo:latest)"
+success "Nexo image pulled (ghcr.io/himanshu6611/nexo-crm:latest)"
 info "Pulling PostgreSQL and Redis images..."
 docker compose -f docker-compose.production.yml pull postgres redis 2>/dev/null
 success "Database images ready"
@@ -458,7 +458,7 @@ echo ""
 
 if [[ $ELAPSED -ge $MAX_WAIT ]]; then
   warn "Nexo did not become healthy within ${MAX_WAIT}s"
-  warn "Check logs with: docker compose -f docker-compose.production.yml logs atlas"
+  warn "Check logs with: docker compose -f docker-compose.production.yml logs nexo"
   warn "It may still be starting up. Try: curl ${HEALTH_URL}"
 fi
 
@@ -476,13 +476,13 @@ fi
 
 header "Installing CLI"
 
-if [[ -f "atlas" ]]; then
-  chmod +x atlas
+if [[ -f "nexo" ]]; then
+  chmod +x nexo
   if [[ -w /usr/local/bin ]]; then
-    cp atlas /usr/local/bin/nexo
+    cp nexo /usr/local/bin/nexo
     success "Nexo CLI installed to /usr/local/bin/nexo"
   elif command_exists sudo && sudo -n true 2>/dev/null; then
-    sudo cp atlas /usr/local/bin/nexo
+    sudo cp nexo /usr/local/bin/nexo
     success "Nexo CLI installed to /usr/local/bin/nexo"
   else
     warn "Cannot write to /usr/local/bin. Install manually:"
@@ -512,15 +512,15 @@ echo ""
 echo -e "  ${DIM}Open the URL above to complete setup and create your admin account.${NC}"
 echo ""
 echo -e "  ${BOLD}Useful commands:${NC}"
-echo -e "    atlas status     — check service health"
-echo -e "    atlas logs       — view logs"
-echo -e "    atlas backup     — create a database backup"
-echo -e "    atlas update     — update to the latest version"
+echo -e "    nexo status     — check service health"
+echo -e "    nexo logs       — view logs"
+echo -e "    nexo backup     — create a database backup"
+echo -e "    nexo update     — update to the latest version"
 echo ""
 echo -e "  ${BOLD}Files:${NC}"
 echo -e "    ${DIM}Config:${NC}    ${INSTALL_DIR}/.env"
 echo -e "    ${DIM}Data:${NC}      ${INSTALL_DIR}/nexo-data/"
 echo -e "    ${DIM}Backups:${NC}   ${INSTALL_DIR}/nexo-data/backups/"
 echo ""
-echo -e "  ${DIM}Documentation: https://github.com/gorkem-bwl/nexo${NC}"
+echo -e "  ${DIM}Documentation: https://github.com/Himanshu6611/nexo-crm${NC}"
 echo ""

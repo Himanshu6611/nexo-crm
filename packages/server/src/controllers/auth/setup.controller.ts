@@ -69,7 +69,7 @@ export async function setup(req: Request, res: Response) {
     const jwtTokens = await authService.generateTokens(account, tenant.id, 'owner');
 
     // Optional demo data — default ON so new users see a populated
-    // Atlas. Failures here are non-fatal (logged, not thrown) so the
+    // Nexo CRM. Failures here are non-fatal (logged, not thrown) so the
     // setup flow always completes successfully.
     if (includeDemoData !== false) {
       try {

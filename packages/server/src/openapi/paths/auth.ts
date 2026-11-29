@@ -35,7 +35,7 @@ register({
   summary: 'Log in with email + password',
   public: true,
   body: z.object({
-    email: z.string().email().openapi({ example: 'gorkem@example.com' }),
+    email: z.string().email().openapi({ example: 'himanshu@kooblr.com' }),
     password: z.string().min(1),
   }),
   response: envelope(z.object({ token: z.string(), refreshToken: z.string(), user: User })),

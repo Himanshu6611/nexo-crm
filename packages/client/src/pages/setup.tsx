@@ -326,7 +326,7 @@ export function SetupPage({ preview = false }: { preview?: boolean }) {
           /* ── Seeding progress state ── */
           <div style={{ textAlign: 'center', padding: '24px 0' }}>
             <h2 style={{ color: '#fff', fontSize: 'var(--font-size-lg)', fontWeight: 'var(--font-weight-semibold)' as CSSProperties['fontWeight'], margin: '0 0 16px' }}>
-              {t('setup.settingUpAtlas', 'Setting up Kooblr')}
+              {t('setup.settingUpNexo', 'Setting up Kooblr')}
             </h2>
             <div style={{ width: '100%', height: 6, background: 'rgba(255,255,255,0.1)', borderRadius: 3, overflow: 'hidden', marginBottom: 14 }}>
               <div style={{

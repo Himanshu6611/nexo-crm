@@ -7,7 +7,7 @@ export const SYNC_QUEUE_NAME = 'nexo-sync';
 /** BullMQ job-scheduler key prefix for per-channel Gmail incremental sync. */
 export const GMAIL_INCREMENTAL_KEY_PREFIX = 'gmail-incremental-';
 
-/** BullMQ job-scheduler key prefix for per-tenant Paraşüt → Atlas sync. */
+/** BullMQ job-scheduler key prefix for per-tenant Paraşüt → Nexo sync. */
 export const PARASUT_SYNC_KEY_PREFIX = 'parasut-sync-';
 
 export const SyncJobName = {
@@ -72,8 +72,8 @@ export interface GmailSendJobData {
 export type GmailMessageCleanerJobData = Record<string, never>;
 
 /**
- * Per-tenant Paraşüt → Atlas sync. Read-only mirror: refreshes payment
- * status on LINKED Atlas invoices (those with `parasut_invoice_id`).
+ * Per-tenant Paraşüt → Nexo sync. Read-only mirror: refreshes payment
+ * status on LINKED Nexo invoices (those with `parasut_invoice_id`).
  * Scheduled by the system every 10 minutes per connected tenant.
  */
 export interface ParasutSyncJobData {

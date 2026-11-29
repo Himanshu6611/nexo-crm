@@ -10,7 +10,7 @@ export function AboutPanel() {
   const { t } = useTranslation();
   return (
     <div>
-      <SettingsSection title={t('settings.aboutAtlas')}>
+      <SettingsSection title={t('settings.aboutNexo', 'About Nexo CRM (Kooblr)')}>
         <div
           style={{
             padding: 'var(--spacing-xl)',

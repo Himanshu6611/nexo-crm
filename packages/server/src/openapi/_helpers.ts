@@ -24,7 +24,7 @@ export const EnvelopeError = z.object({
 });
 
 /**
- * Wraps a response schema in the standard Atlas envelope:
+ * Wraps a response schema in the standard Nexo envelope:
  *   `{ success: true, data: <T> }`
  * Every successful API response follows this shape. For errors, see
  * EnvelopeError.
