@@ -19,7 +19,7 @@ const Company = z.object({
   teamId: Uuid.nullable(),
   taxId: z.string().nullable(),
   taxOffice: z.string().nullable(),
-  currency: z.string().default('USD'),
+  currency: z.string().default('INR'),
   city: z.string().nullable(),
   postalCode: z.string().nullable(),
   state: z.string().nullable(),

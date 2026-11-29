@@ -91,7 +91,7 @@
     "add": "Add"
   },
   "auth": {
-    "appName": "Nexo",
+    "appName": "Kooblr",
     "tagline": "Your inbox, reimagined",
     "signInToContinue": "Sign in to continue",
     "signInWithGoogle": "Sign in with Google",
@@ -3832,7 +3832,7 @@
       "newClient": "New client",
       "newClientSubtitle": "Add a new client to your projects",
       "clientName": "Client name",
-      "clientNamePlaceholder": "Acme Corp",
+      "clientNamePlaceholder": "Kooblr",
       "addClient": "Add client",
       "clientDetail": "Client detail",
       "linkedProjects": "Projects",
@@ -4104,7 +4104,7 @@
     "prefsTitle": "Preferences",
     "prefsSubtitle": "Configure your defaults",
     "orgName": "Organization name",
-    "orgPlaceholder": "Acme Corp",
+    "orgPlaceholder": "Kooblr",
     "adminName": "Full name",
     "namePlaceholder": "John Doe",
     "adminEmail": "Email",

@@ -258,8 +258,8 @@ export function ProposalEditor({ open, onClose, proposal, prefill }: ProposalEdi
             />
             <CurrencyConverter
               amount={total}
-              fromCurrency={proposal?.currency ?? tenantFormats?.defaultCurrency ?? 'USD'}
-              toCurrency={tenantFormats?.defaultCurrency ?? 'USD'}
+              fromCurrency={proposal?.currency ?? tenantFormats?.defaultCurrency ?? 'INR'}
+              toCurrency={tenantFormats?.defaultCurrency ?? 'INR'}
             />
           </div>
         </div>

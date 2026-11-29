@@ -177,10 +177,28 @@ export function getCurrency(code: string): CurrencyInfo | undefined {
   return CURRENCIES.find((c) => c.code === code);
 }
 
-/** Canonical `{ value, label }` options for use in dropdowns (`USD — US Dollar ($)`). */
-export const CURRENCY_CODE_OPTIONS: ReadonlyArray<{ value: string; label: string }> =
-  CURRENCIES.map((c) => ({ value: c.code, label: `${c.code} — ${c.name} (${c.symbol})` }));
+const PRIORITY_CODES = ['INR', 'USD', 'EUR', 'GBP', 'AED', 'CAD', 'AUD'];
+
+/** Canonical `{ value, label }` options for use in dropdowns (`INR — Indian Rupee (₹)`). */
+export const CURRENCY_CODE_OPTIONS: ReadonlyArray<{ value: string; label: string }> = [
+  ...PRIORITY_CODES.map((code) => {
+    const c = CURRENCIES.find((curr) => curr.code === code);
+    return c ? { value: c.code, label: `${c.code} — ${c.name} (${c.symbol})` } : null;
+  }).filter((x): x is { value: string; label: string } => x !== null),
+  ...CURRENCIES.filter((c) => !PRIORITY_CODES.includes(c.code)).map((c) => ({
+    value: c.code,
+    label: `${c.code} — ${c.name} (${c.symbol})`,
+  })),
+];
 
 /** Options keyed on symbol rather than code — used by legacy fields that persist the symbol. */
-export const CURRENCY_SYMBOL_OPTIONS: ReadonlyArray<{ value: string; label: string }> =
-  CURRENCIES.map((c) => ({ value: c.symbol, label: `${c.symbol} ${c.code} — ${c.name}` }));
+export const CURRENCY_SYMBOL_OPTIONS: ReadonlyArray<{ value: string; label: string }> = [
+  ...PRIORITY_CODES.map((code) => {
+    const c = CURRENCIES.find((curr) => curr.code === code);
+    return c ? { value: c.symbol, label: `${c.symbol} ${c.code} — ${c.name}` } : null;
+  }).filter((x): x is { value: string; label: string } => x !== null),
+  ...CURRENCIES.filter((c) => !PRIORITY_CODES.includes(c.code)).map((c) => ({
+    value: c.symbol,
+    label: `${c.symbol} ${c.code} — ${c.name}`,
+  })),
+];

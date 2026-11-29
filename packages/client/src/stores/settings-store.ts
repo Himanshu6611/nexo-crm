@@ -84,7 +84,7 @@ export const useSettingsStore = create<SettingsState>()((set) => ({
   // Format defaults
   dateFormat: 'DD/MM/YYYY',
   timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-  currencySymbol: '$',
+  currencySymbol: '₹',
   timeFormat: '12h',
   numberFormat: 'comma-period',
   calendarStartDay: 'monday',

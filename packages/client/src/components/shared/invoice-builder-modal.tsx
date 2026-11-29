@@ -80,7 +80,7 @@ export function InvoiceBuilderModal({
   const updateInvoice = useUpdateInvoice();
 
   const eFaturaEnabled = invoiceSettings?.eFaturaEnabled ?? false;
-  const defaultCurrency = invoiceSettings?.defaultCurrency ?? 'USD';
+  const defaultCurrency = invoiceSettings?.defaultCurrency ?? 'INR';
   const defaultTaxRate = invoiceSettings?.defaultTaxRate ?? 0;
 
   // Form state
@@ -239,7 +239,17 @@ export function InvoiceBuilderModal({
                 gap: 'var(--spacing-xs)',
               }}
             >
-              <label style={labelStyle}>{t('invoices.company')}</label>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <label style={labelStyle}>{t('invoices.company')}</label>
+                <a
+                  href="/crm/companies"
+                  target="_blank"
+                  rel="noreferrer"
+                  style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-primary)', textDecoration: 'none' }}
+                >
+                  + {t('crm.companies.create', 'Add Company')}
+                </a>
+              </div>
               <Select
                 value={companyId}
                 // Switching company invalidates a contact chosen from the old
@@ -320,10 +330,14 @@ export function InvoiceBuilderModal({
                 value={currency}
                 onChange={setCurrency}
                 options={[
-                  { value: 'USD', label: 'USD' },
-                  { value: 'EUR', label: 'EUR' },
-                  { value: 'GBP', label: 'GBP' },
-                  { value: 'TRY', label: 'TRY' },
+                  { value: 'INR', label: 'INR (₹)' },
+                  { value: 'USD', label: 'USD ($)' },
+                  { value: 'EUR', label: 'EUR (€)' },
+                  { value: 'GBP', label: 'GBP (£)' },
+                  { value: 'TRY', label: 'TRY (₺)' },
+                  { value: 'AED', label: 'AED (د.إ)' },
+                  { value: 'CAD', label: 'CAD (CA$)' },
+                  { value: 'AUD', label: 'AUD (A$)' },
                 ]}
               />
             </div>

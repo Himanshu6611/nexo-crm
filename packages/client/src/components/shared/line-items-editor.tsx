@@ -67,7 +67,7 @@ export function LineItemsEditor({
   items,
   onChange,
   readOnly = false,
-  currency: _currency = 'USD',
+  currency: _currency = 'INR',
 }: LineItemsEditorProps) {
   const { t } = useTranslation();
 

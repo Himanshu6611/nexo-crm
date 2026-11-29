@@ -85,7 +85,7 @@ export function FormatsPanel() {
           description={t('settings.tenantDefaultCurrencyDesc')}
         >
           <SettingsSelect
-            value={tenantFormats?.defaultCurrency ?? 'USD'}
+            value={tenantFormats?.defaultCurrency ?? 'INR'}
             options={CURRENCY_OPTIONS}
             onChange={(v) => updateTenantFormats.mutate({ defaultCurrency: v })}
           />

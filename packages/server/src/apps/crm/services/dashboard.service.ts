@@ -387,34 +387,37 @@ export async function seedSampleData(userId: string, tenantId: string) {
   }
 
   // --- Companies ---
-  const acme = await createCompany(userId, tenantId, {
-    name: 'Acme Corp', industry: 'Technology', size: '50', domain: 'acmecorp.com',
+  const kooblr = await createCompany(userId, tenantId, {
+    name: 'Kooblr Studio & Flagship', industry: 'Footwear & Leather Care', size: '25', domain: 'kooblr.com',
   });
-  const globalTech = await createCompany(userId, tenantId, {
-    name: 'GlobalTech Solutions', industry: 'Consulting', size: '200', domain: 'globaltech.io',
+  const bata = await createCompany(userId, tenantId, {
+    name: 'Bata India Retails', industry: 'Footwear Retail', size: '500', domain: 'bata.in',
   });
-  const brightStar = await createCompany(userId, tenantId, {
-    name: 'BrightStar Media', industry: 'Marketing', size: '25', domain: 'brightstarmedia.com',
+  const metro = await createCompany(userId, tenantId, {
+    name: 'Metro Brands Partner', industry: 'Footwear & Accessories', size: '200', domain: 'metroshoes.com',
+  });
+  const sneakerClub = await createCompany(userId, tenantId, {
+    name: 'The Sneaker Club India', industry: 'Sneaker Community', size: '50', domain: 'sneakerclub.in',
   });
 
-  // --- Contacts (2 per company) ---
-  const johnSmith = await createContact(userId, tenantId, {
-    name: 'John Smith', email: 'john@acmecorp.com', position: 'CEO', companyId: acme.id,
+  // --- Contacts ---
+  const rahulSharma = await createContact(userId, tenantId, {
+    name: 'Rahul Sharma', email: 'rahul@kooblr.com', position: 'Master Cobbler & Store Head', companyId: kooblr.id,
   });
-  const sarahJohnson = await createContact(userId, tenantId, {
-    name: 'Sarah Johnson', email: 'sarah@acmecorp.com', position: 'CTO', companyId: acme.id,
+  const nehaKapoor = await createContact(userId, tenantId, {
+    name: 'Neha Kapoor', email: 'neha@kooblr.com', position: 'Customer Experience Lead', companyId: kooblr.id,
   });
-  const michaelChen = await createContact(userId, tenantId, {
-    name: 'Michael Chen', email: 'michael@globaltech.io', position: 'VP Sales', companyId: globalTech.id,
+  const vikramMalhotra = await createContact(userId, tenantId, {
+    name: 'Vikram Malhotra', email: 'vikram.m@bata.in', position: 'Sourcing & Repair Services Lead', companyId: bata.id,
   });
-  const emilyDavis = await createContact(userId, tenantId, {
-    name: 'Emily Davis', email: 'emily@globaltech.io', position: 'Marketing Director', companyId: globalTech.id,
+  const sunilVerma = await createContact(userId, tenantId, {
+    name: 'Sunil Verma', email: 'sunil@bata.in', position: 'Regional Retail Operations', companyId: bata.id,
   });
-  const davidWilson = await createContact(userId, tenantId, {
-    name: 'David Wilson', email: 'david@brightstarmedia.com', position: 'Founder', companyId: brightStar.id,
+  const priyaMehta = await createContact(userId, tenantId, {
+    name: 'Priya Mehta', email: 'priya.mehta@metroshoes.com', position: 'Partnerships Director', companyId: metro.id,
   });
-  const lisaAnderson = await createContact(userId, tenantId, {
-    name: 'Lisa Anderson', email: 'lisa@brightstarmedia.com', position: 'Creative Director', companyId: brightStar.id,
+  const kabirJoshi = await createContact(userId, tenantId, {
+    name: 'Kabir Joshi', email: 'kabir@sneakerclub.in', position: 'Founder & Head Curator', companyId: sneakerClub.id,
   });
 
   // --- Deals ---
@@ -424,61 +427,61 @@ export async function seedSampleData(userId: string, tenantId: string) {
   const wonStageId = stageByName['closed won'] ?? allStages[4]?.id;
 
   const deal1 = await createDeal(userId, tenantId, {
-    title: 'Acme Enterprise License', value: 45000, stageId: proposalStageId,
-    contactId: johnSmith.id, companyId: acme.id, probability: 60,
+    title: 'Bata Premium Resoling & Repair Contract', value: 85000, stageId: proposalStageId,
+    contactId: vikramMalhotra.id, companyId: bata.id, probability: 60,
   });
   await createDeal(userId, tenantId, {
-    title: 'GlobalTech Consulting Package', value: 120000, stageId: qualifiedStageId,
-    contactId: michaelChen.id, companyId: globalTech.id, probability: 40,
+    title: 'Metro Brands Annual Shoe Restoration Package', value: 120000, stageId: qualifiedStageId,
+    contactId: priyaMehta.id, companyId: metro.id, probability: 40,
   });
   const deal3 = await createDeal(userId, tenantId, {
-    title: 'BrightStar Social Campaign', value: 15000, stageId: negotiationStageId,
-    contactId: davidWilson.id, companyId: brightStar.id, probability: 80,
+    title: 'The Sneaker Club Bulk Laundry Deal', value: 45000, stageId: negotiationStageId,
+    contactId: kabirJoshi.id, companyId: sneakerClub.id, probability: 80,
   });
   const deal4 = await createDeal(userId, tenantId, {
-    title: 'Acme Support Add-on', value: 8000, stageId: wonStageId,
-    contactId: sarahJohnson.id, companyId: acme.id, probability: 100,
+    title: 'VIP Leather Boot & Bag Care Package', value: 18000, stageId: wonStageId,
+    contactId: nehaKapoor.id, companyId: kooblr.id, probability: 100,
   });
   // Mark the won deal
   await markDealWon(userId, tenantId, deal4.id, 'all');
 
   // --- Leads ---
   await createLead(userId, tenantId, {
-    name: 'TechStart Inc', email: 'info@techstart.io', phone: '+1-555-0201', source: 'website', companyName: 'TechStart Inc', notes: 'Interested in starter plan',
+    name: 'Woodland Care Center', email: 'info@woodlandcare.in', phone: '+91-98110-23456', source: 'website', companyName: 'Woodland Care Center', notes: 'Inquired about Vibram sole stitching & waterproofing',
   });
   await createLead(userId, tenantId, {
-    name: 'Metro Solutions', email: 'sales@metrosolutions.com', phone: '+1-555-0202', source: 'referral', companyName: 'Metro Solutions', notes: 'Called, scheduling demo',
+    name: 'Red Tape Retail Outlet', email: 'repairs@redtape.in', phone: '+91-98765-43210', source: 'referral', companyName: 'Red Tape Retail Outlet', notes: 'Needs footwear warranty repair partner for Delhi NCR',
   });
   await createLead(userId, tenantId, {
-    name: 'CloudNine Labs', email: 'hello@cloudninelabs.io', phone: '+1-555-0203', source: 'social_media', companyName: 'CloudNine Labs', notes: 'Budget approved, needs proposal',
+    name: 'Sneakerhead Delhi NCR', email: 'contact@sneakerheaddelhi.in', phone: '+91-99887-11223', source: 'social_media', companyName: 'Sneakerhead Delhi NCR', notes: 'Suede cleaning, un-yellowing & custom paint restoration',
   });
   await createLead(userId, tenantId, {
-    name: 'Peak Performance', email: 'contact@peakperf.com', source: 'website', companyName: 'Peak Performance', notes: 'Filled out lead form',
+    name: 'Carlton London Studio', email: 'orders@carltonlondon.in', source: 'website', companyName: 'Carlton London Studio', notes: 'Leather handbag conditioning & high-heel tip protection',
   });
   // Update statuses for non-new leads
   const allLeads = await listLeads(userId, tenantId, {});
   for (const lead of allLeads) {
-    if (lead.name === 'Metro Solutions') {
+    if (lead.name === 'Red Tape Retail Outlet') {
       await updateLead(userId, tenantId, lead.id, { status: 'contacted' });
-    } else if (lead.name === 'CloudNine Labs') {
+    } else if (lead.name === 'Sneakerhead Delhi NCR') {
       await updateLead(userId, tenantId, lead.id, { status: 'qualified' });
     }
   }
 
   // --- Activities ---
   await createActivity(userId, tenantId, {
-    type: 'call', body: 'Discussed enterprise requirements', contactId: johnSmith.id, dealId: deal1.id,
+    type: 'call', body: 'Discussed retail footwear repair contract & weekly pickup schedule', contactId: vikramMalhotra.id, dealId: deal1.id,
   });
   await createActivity(userId, tenantId, {
-    type: 'meeting', body: 'Product demo scheduled', contactId: michaelChen.id,
+    type: 'meeting', body: 'Showcased sneaker laundry & sole restoration process to community team', contactId: kabirJoshi.id,
   });
   await createActivity(userId, tenantId, {
-    type: 'note', body: 'Waiting for creative brief', dealId: deal3.id,
+    type: 'note', body: 'Customer requested Vibram Arctic Grip replacement soles for trekking boots', dealId: deal3.id,
   });
   await createActivity(userId, tenantId, {
-    type: 'email', body: 'Sent proposal deck', contactId: lisaAnderson.id,
+    type: 'email', body: 'Sent bulk footwear service rate card & 6-month repair warranty terms', contactId: priyaMehta.id,
   });
 
-  logger.info({ userId, tenantId }, 'Seeded CRM sample data (stages, companies, contacts, deals, leads, activities)');
-  return { stages: stages.length, companies: 3, contacts: 6, deals: 4, leads: 4, activities: 4 };
+  logger.info({ userId, tenantId }, 'Seeded CRM sample data for Kooblr (stages, companies, contacts, deals, leads, activities)');
+  return { stages: stages.length, companies: 4, contacts: 6, deals: 4, leads: 4, activities: 4 };
 }

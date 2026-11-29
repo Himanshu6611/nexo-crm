@@ -52,7 +52,7 @@ export function ExpenseFormModal({ open, onClose, expense }: ExpenseFormModalPro
   const authAccount = useAuthStore((s) => s.account);
   const { data: employeeList } = useEmployeeList({});
   const { data: tenantFormats } = useTenantFormatSettings();
-  const defaultCurrency = tenantFormats?.defaultCurrency ?? 'USD';
+  const defaultCurrency = tenantFormats?.defaultCurrency ?? 'INR';
   const linkedEmployee = employeeList?.employees.find(
     (e) => e.email?.toLowerCase() === authAccount?.email?.toLowerCase(),
   );
@@ -67,7 +67,7 @@ export function ExpenseFormModal({ open, onClose, expense }: ExpenseFormModalPro
   const [amount, setAmount] = useState('');
   const [taxAmount, setTaxAmount] = useState('');
   const [quantity, setQuantity] = useState('1');
-  const [currency, setCurrency] = useState('USD');
+  const [currency, setCurrency] = useState('INR');
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('personal_card');
   const [receiptPath, setReceiptPath] = useState('');
   const [notes, setNotes] = useState('');

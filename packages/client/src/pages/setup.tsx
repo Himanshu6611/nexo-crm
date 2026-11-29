@@ -34,12 +34,12 @@ const DATE_FORMATS = [
 ];
 
 const CURRENCIES = [
+  { value: '₹', label: '₹ — Indian Rupee (INR)' },
   { value: '$', label: '$ — US Dollar (USD)' },
   { value: '€', label: '€ — Euro (EUR)' },
   { value: '£', label: '£ — British Pound (GBP)' },
   { value: '¥', label: '¥ — Japanese Yen (JPY)' },
   { value: '₺', label: '₺ — Turkish Lira (TRY)' },
-  { value: '₹', label: '₹ — Indian Rupee (INR)' },
   { value: 'R$', label: 'R$ — Brazilian Real (BRL)' },
   { value: 'CHF', label: 'CHF — Swiss Franc' },
   { value: 'C$', label: 'C$ — Canadian Dollar (CAD)' },
@@ -142,7 +142,7 @@ export function SetupPage({ preview = false }: { preview?: boolean }) {
   const [language, setLanguage] = useState(i18n.language?.split('-')[0] || 'en');
 
   // Step 2: Organization
-  const [companyName, setCompanyName] = useState('');
+  const [companyName, setCompanyName] = useState('Kooblr');
 
   // Step 3: Admin
   const [adminName, setAdminName] = useState('');
@@ -152,7 +152,7 @@ export function SetupPage({ preview = false }: { preview?: boolean }) {
   // Step 4: Preferences
   const [timezone] = useState(() => Intl.DateTimeFormat().resolvedOptions().timeZone);
   const [dateFormat, setDateFormat] = useState('DD/MM/YYYY');
-  const [currency, setCurrency] = useState('$');
+  const [currency, setCurrency] = useState('₹');
   const [withDemoData, setWithDemoData] = useState(true);
 
   // Redirect if already set up (skip in preview mode)
@@ -316,7 +316,7 @@ export function SetupPage({ preview = false }: { preview?: boolean }) {
               <CheckCircle2 size={32} color="#10b981" />
             </div>
             <h2 style={{ color: '#fff', fontSize: 'var(--font-size-xl)', fontWeight: 'var(--font-weight-semibold)' as CSSProperties['fontWeight'], margin: '0 0 8px' }}>
-              {t('setup.successTitle', 'Nexo is ready')}
+              {t('setup.successTitle', 'Kooblr is ready')}
             </h2>
             <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: 'var(--font-size-sm)', margin: 0 }}>
               {t('setup.successSubtitle', 'Redirecting to your dashboard...')}
@@ -326,7 +326,7 @@ export function SetupPage({ preview = false }: { preview?: boolean }) {
           /* ── Seeding progress state ── */
           <div style={{ textAlign: 'center', padding: '24px 0' }}>
             <h2 style={{ color: '#fff', fontSize: 'var(--font-size-lg)', fontWeight: 'var(--font-weight-semibold)' as CSSProperties['fontWeight'], margin: '0 0 16px' }}>
-              {t('setup.settingUpAtlas', 'Setting up Nexo')}
+              {t('setup.settingUpAtlas', 'Setting up Kooblr')}
             </h2>
             <div style={{ width: '100%', height: 6, background: 'rgba(255,255,255,0.1)', borderRadius: 3, overflow: 'hidden', marginBottom: 14 }}>
               <div style={{
@@ -424,7 +424,7 @@ export function SetupPage({ preview = false }: { preview?: boolean }) {
                   type="text"
                   value={companyName}
                   onChange={(e) => setCompanyName(e.target.value)}
-                  placeholder={t('setup.orgPlaceholder', 'Acme Corp')}
+                  placeholder={t('setup.orgPlaceholder', 'Kooblr')}
                   required
                   size="md"
                   style={glassInputStyle}

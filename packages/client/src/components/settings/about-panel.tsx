@@ -28,7 +28,7 @@ export function AboutPanel() {
               fontFamily: 'var(--font-family)',
             }}
           >
-            Nexo
+            Kooblr
           </div>
           <div
             style={{

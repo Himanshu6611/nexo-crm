@@ -573,9 +573,10 @@ function PersonalTab({
               style={{ flex: 1 }}
             />
             <Select
-              value={employee.salaryCurrency || 'USD'}
+              value={employee.salaryCurrency || 'INR'}
               onChange={(v) => updateEmployee.mutate({ id: employee.id, updatedAt: employee.updatedAt, salaryCurrency: v })}
               options={[
+                { value: 'INR', label: 'INR' },
                 { value: 'USD', label: 'USD' },
                 { value: 'EUR', label: 'EUR' },
                 { value: 'GBP', label: 'GBP' },

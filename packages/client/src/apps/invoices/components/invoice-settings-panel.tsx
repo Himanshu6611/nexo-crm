@@ -97,7 +97,7 @@ export function InvoiceSettingsPanel() {
           {t('invoices.settings.defaultCurrency')}
         </label>
         <Select
-          value={form.defaultCurrency ?? 'USD'}
+          value={form.defaultCurrency ?? 'INR'}
           onChange={(val) => update({ defaultCurrency: val })}
           options={CURRENCY_OPTIONS}
           size="sm"

@@ -337,9 +337,10 @@ export function EmployeeDetailPanel({
                   <div className="hr-detail-field" style={{ width: 90 }}>
                     <span className="hr-detail-field-label">{t('hr.fields.currency')}</span>
                     <Select
-                      value={employee.salaryCurrency || 'USD'}
+                      value={employee.salaryCurrency || 'INR'}
                       onChange={(v) => updateEmployee.mutate({ id: employee.id, updatedAt: employee.updatedAt, salaryCurrency: v })}
                       options={[
+                        { value: 'INR', label: 'INR' },
                         { value: 'USD', label: 'USD' },
                         { value: 'EUR', label: 'EUR' },
                         { value: 'GBP', label: 'GBP' },

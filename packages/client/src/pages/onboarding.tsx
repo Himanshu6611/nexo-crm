@@ -44,12 +44,12 @@ function getDateFormats(lang: string) {
 }
 
 const CURRENCIES = [
+  { value: '₹', label: '₹ — Indian Rupee (INR)' },
   { value: '$', label: '$ — US Dollar (USD)' },
   { value: '€', label: '€ — Euro (EUR)' },
   { value: '£', label: '£ — British Pound (GBP)' },
   { value: '¥', label: '¥ — Japanese Yen (JPY)' },
   { value: '₺', label: '₺ — Turkish Lira (TRY)' },
-  { value: '₹', label: '₹ — Indian Rupee (INR)' },
   { value: '₩', label: '₩ — South Korean Won (KRW)' },
   { value: 'R$', label: 'R$ — Brazilian Real (BRL)' },
   { value: 'CHF', label: 'CHF — Swiss Franc (CHF)' },
@@ -90,7 +90,7 @@ export function OnboardingPage() {
   const [language, setLanguage] = useState(i18n.language?.split('-')[0] || 'en');
   const [timezone] = useState(() => Intl.DateTimeFormat().resolvedOptions().timeZone);
   const [dateFormat, setDateFormat] = useState('DD/MM/YYYY');
-  const [currency, setCurrency] = useState('$');
+  const [currency, setCurrency] = useState('₹');
   const [theme, setTheme] = useState<ThemeMode>('system');
   const [withDemoData, setWithDemoData] = useState(true);
   const settingsStore = useSettingsStore();

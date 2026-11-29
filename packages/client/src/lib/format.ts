@@ -21,7 +21,7 @@ function getCurrencySymbol(): string {
     if (info) return info.symbol;
   }
   const legacy = useSettingsStore.getState().currencySymbol;
-  return legacy || '$';
+  return legacy || '₹';
 }
 
 export function formatBytes(bytes: number | null): string {
@@ -121,6 +121,7 @@ export function getCurrencySymbolFor(currency: string | null | undefined): strin
   if (currency.length <= 3 && !/^[A-Z]+$/.test(currency)) return currency;
 
   switch (currency.toUpperCase()) {
+    case 'INR': return '₹';
     case 'USD': return '$';
     case 'EUR': return '\u20ac';
     case 'GBP': return '\u00a3';
